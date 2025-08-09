@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  agentic-app:
+    build: .
+    container_name: agentic-system
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+      - ENV=development
+    volumes:
+      # Mount your knowledge base and data
+      - ./knowledge_base:/app/knowledge_base
+      - ./db:/app/db
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a database service if needed
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: agentic-db
+  #   environment:
+  #     POSTGRES_DB: agentic_db
+  #     POSTGRES_USER: agentic_user
+  #     POSTGRES_PASSWORD: your_secure_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:

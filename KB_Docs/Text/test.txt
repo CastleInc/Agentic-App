@@ -1,0 +1,1 @@
+This is a test document for the GenAI knowledge base system. It contains sample text for testing the ingestion process.
